@@ -28,7 +28,6 @@
   ],
   "devDependencies": {
     "ls-engines": "^0.10.1",
-    "rimraf": "^6.1.5",
     "run-parallel": "^1.2.0",
     "spawn-sync": "^2.0.0",
     "standard": "^14.3.4",
