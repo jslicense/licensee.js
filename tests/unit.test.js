@@ -3,15 +3,14 @@ var runParallel = require('run-parallel')
 var mod = require('../')
 var os = require('os')
 var path = require('path')
-var rimraf = require('rimraf')
 var tap = require('tap')
 
 tap.test('unit', function (test) {
   fs.mkdtemp(path.join(os.tmpdir(), 'licensee-test-'), function (error, directory) {
-    test.ifError(error, 'mkdtemp')
+    test.error(error, 'mkdtemp')
     var nodeModulesPath = path.join(directory, 'node_modules')
     fs.mkdir(nodeModulesPath, function (error) {
-      test.ifError(error, 'mkdir node_modules')
+      test.error(error, 'mkdir node_modules')
       runParallel([
         function (done) {
           fs.writeFile(
@@ -32,26 +31,26 @@ tap.test('unit', function (test) {
           writeFakePackage(nodeModulesPath, 'b', 'GPL-2.0-only', done)
         }
       ], function (error) {
-        test.ifError(error, 'write fake deps')
+        test.error(error, 'write fake deps')
         var configuration = {
           licenses: { blueOak: 'bronze' }
         }
         mod(configuration, directory, function (error, results) {
-          test.ifError(error, 'no invocation error')
-          test.assert(
+          test.error(error, 'no invocation error')
+          test.ok(
             results.some(function (result) {
               return result.name === 'a' && result.approved === true
             }),
             'approves MIT'
           )
-          test.assert(
+          test.ok(
             results.some(function (result) {
               return result.name === 'b' && result.approved === false
             }),
             'rejects GPL-2.0-only'
           )
-          rimraf(directory, function (error) {
-            test.ifError(error, 'rm -rf test dir')
+          fs.rm(directory, { recursive: true }, function (error) {
+            test.error(error, 'rm -rf test dir')
             test.end()
           })
         })
