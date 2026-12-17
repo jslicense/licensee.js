@@ -31,7 +31,7 @@
     "run-parallel": "^1.2.0",
     "spawn-sync": "^2.0.0",
     "standard": "^14.3.4",
-    "tap": "^16.3.0"
+    "tap": "^21.8.2"
   },
   "license": "Apache-2.0",
   "repository": "jslicense/licensee.js",
@@ -40,7 +40,7 @@
     "lint": "standard index.js licensee tests/**/*.js",
     "pretest": "npm run lint",
     "postlint": "ls-engines --current",
-    "tests-only": "tap --no-check-coverage tests/unit.test.js tests/**/test.js",
+    "tests-only": "tap --disable-coverage tests/unit.test.js tests/**/test.js",
     "test": "npm run tests-only",
     "posttest": "npx npm@\">= 10.2\" audit --production"
   },
